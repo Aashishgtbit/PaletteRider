@@ -1094,7 +1094,7 @@ function updateSpots() {
   const act = $('actBtn');
   if (nearSpot) {
     const game = !!mind.games[nearSpot.kind];
-    const icon = { hanoi: '🧩 ', slide: '🖼️ ', memory: '🃏 ', archery: '🏹 ' }[nearSpot.kind] || '';
+    const icon = { hanoi: '🧩 ', slide: '🖼️ ', memory: '🃏 ', merge: '🎨 ', archery: '🏹 ' }[nearSpot.kind] || '';
     $('actLabel').textContent = game && !P.onFoot ? '🚶 Get off to play' : icon + nearSpot.label;
     act.classList.toggle('soon', nearSpot.kind === 'soon');
   }
@@ -1450,7 +1450,7 @@ if (hero) bike.root.visible = false;
 
 // ---------- mind games ----------
 // A chapter with a MIND spot has the pavilion; the title screen's Mind Games link starts there on foot.
-const SPOT_MIND = ['mind', 'archery', 'hanoi', 'slide', 'memory'].includes(query.get('spot')) && !!W.MIND;
+const SPOT_MIND = ['mind', 'archery', 'hanoi', 'slide', 'memory', 'merge'].includes(query.get('spot')) && !!W.MIND;
 const mind = W.MIND ? createMindGames({
   scene, at: W.MIND, archeryAt: W.ARCHERY, camera, renderer, composer, me: net.me, tone, toast,
   onLeave() {
@@ -1483,6 +1483,7 @@ const GAME_SPOTS = [
   { spot: 'hanoi', icon: '🧩', name: 'Tower of Hanoi', kind: 'PUZZLE', line: 'Move the tower against the clock', at: 'the table' },
   { spot: 'slide', icon: '🖼️', name: 'Painting Slide', kind: 'PUZZLE', line: 'Put a painting back together', at: 'the easel' },
   { spot: 'memory', icon: '🃏', name: 'Memory Match', kind: 'PUZZLE', line: 'Find the pairs of painting details', at: 'the board' },
+  { spot: 'merge', icon: '🎨', name: 'Colour Merge', kind: 'ENDLESS', line: 'Slide and mix paints up the palette', at: 'the board' },
   { spot: 'archery', icon: '🏹', name: 'Archery', kind: 'SPORT', line: 'Wind, a moving target, 5 or 10 arrows', at: 'the shooting line' },
 ];
 if (W !== valley) {
@@ -1527,7 +1528,7 @@ if (W !== valley) {
     $('subtitle').textContent = `${g ? g.name : 'Mind Games'} · in Monet's garden · Chapter 3`;
     $('how').innerHTML = g
       ? `${g.line}. You start on foot beside ${g.at}: press <em>E</em> or the <em>Play</em> button to begin. Your bicycle waits nearby for a ride round the garden afterwards.`
-      : 'A timber pavilion beside the flower avenue with three games to play against the clock. You start on foot at its door: walk up to a table and press <em>E</em> or the <em>Play</em> button.';
+      : 'A timber pavilion beside the flower avenue with four games to play. You start on foot at its door: walk up to a table and press <em>E</em> or the <em>Play</em> button.';
     $('start').textContent = g ? `Play ${g.name}` : 'Walk into the garden';
   }
 }
